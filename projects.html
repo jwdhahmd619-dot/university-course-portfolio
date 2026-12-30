@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="crimson">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects — Skill Proof 3D · 3D Lab &amp; Gallery</title>
+  <meta name="description" content="Six case-study projects by Ahmad Joudeh with category filters, instant search, CSS 3D tilt cards, cursor-following glare and rich detail modals.">
+  <meta name="theme-color" content="#0b0710">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+<body data-page="projects">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header"></div>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero" id="top">
+      <div class="container page-hero__inner">
+        <p class="eyebrow eyebrow--dot">3D lab &amp; gallery</p>
+        <h1>Six builds. Each one taught me <em>something new.</em></h1>
+        <p>Filter by category, search by stack or role, then open any card for specifications, live preview metrics and architecture notes. Hover a card slowly to see the 3D tilt and the glare follow your cursor.</p>
+        <div class="page-hero__meta">
+          <span class="meta-chip"><span data-icon="layers"></span> 6 case studies</span>
+          <span class="meta-chip"><span data-icon="cube"></span> CSS perspective tilt</span>
+          <span class="meta-chip"><span data-icon="search"></span> Filter + search</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">01 — Selected work</span>
+          <h2 id="gallery-title">Find the project that answers your question.</h2>
+          <p>Every card opens a detail modal built from the same data object, so the gallery and the case study never disagree.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects" data-reveal>
+          <div class="filter-chips" id="project-filters">
+            <button type="button" class="filter-chip is-active" data-project-cat="all" aria-pressed="true">All <span class="filter-count" data-project-count>6</span></button>
+            <button type="button" class="filter-chip" data-project-cat="webgl" aria-pressed="false">WebGL <span class="filter-count" data-project-count>0</span></button>
+            <button type="button" class="filter-chip" data-project-cat="web" aria-pressed="false">Web App <span class="filter-count" data-project-count>0</span></button>
+            <button type="button" class="filter-chip" data-project-cat="data" aria-pressed="false">Data Viz <span class="filter-count" data-project-count>0</span></button>
+            <button type="button" class="filter-chip" data-project-cat="iot" aria-pressed="false">IoT <span class="filter-count" data-project-count>0</span></button>
+            <button type="button" class="filter-chip" data-project-cat="ai" aria-pressed="false">Applied AI <span class="filter-count" data-project-count>0</span></button>
+            <button type="button" class="filter-chip" data-project-cat="design" aria-pressed="false">Design <span class="filter-count" data-project-count>0</span></button>
+          </div>
+          <div class="filter-tools">
+            <div class="search-field">
+              <span data-icon="search"></span>
+              <input type="search" id="project-search" placeholder="Search projects, stacks or roles…" aria-label="Search projects" autocomplete="off">
+            </div>
+            <div class="select-field">
+              <select id="project-tech" aria-label="Filter by technology">
+                <option value="all">All technologies</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <p class="result-note" id="project-result" aria-live="polite">Showing 6 of 6 projects</p>
+        <div class="projects-grid" id="projects-grid">
+          <noscript><p class="muted">Enable JavaScript to load the project gallery.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--flush-top">
+      <div class="container">
+        <div class="cta-band" data-reveal>
+          <div>
+            <span class="eyebrow">Behind the cards</span>
+            <h2>Want the evaluation numbers behind these projects?</h2>
+            <p>The schedule page scores the whole portfolio against ten weighted benchmarks and shows every deliverable with its status and due date.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="schedule.html#benchmarks" data-nav>Open evaluation matrix <span data-icon="arrow-right"></span></a>
+            <a class="btn btn--ghost" href="lab.html#playground" data-nav>Try the 3D lab</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js" defer onerror="this.onerror=null;this.src='https://unpkg.com/three@0.152.2/build/three.min.js'"></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/three-scene.js" defer></script>
+  <script src="components/navbar.js" defer></script>
+  <script src="js/tables.js" defer></script>
+  <script src="js/forms.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="crimson">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skill Proof 3D — Ahmad Joudeh · Academic Showcase</title>
+  <meta name="description" content="Skill Proof 3D is Ahmad Joudeh's academic showcase from Al-Isra University, Amman: an interactive Three.js hero, seven linked pages, data tables, validated forms and a hands-on lab.">
+  <meta name="theme-color" content="#0b0710">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header"></div>
+
+  <main id="main" tabindex="-1">
+    <!-- HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow eyebrow--dot">Course project · Al-Isra University · Amman</p>
+          <h1 class="hero__title" id="hero-title">
+            <span class="line"><span class="word" style="--i:0">Skill</span> <span class="word" style="--i:1">proof,</span></span>
+            <span class="line"><span class="word" style="--i:2">not</span> <span class="word" style="--i:3">just</span></span>
+            <span class="line"><span class="word grad" style="--i:4">a</span> <span class="word grad" style="--i:5">transcript.</span></span>
+          </h1>
+          <p class="hero__lead">I'm <strong>Ahmad Joudeh</strong>, a computer science student in Amman. <strong>Skill Proof 3D</strong> turns coursework, IEEE Student Branch activities and late-night experiments into one interactive engineering showcase.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="projects.html" data-nav>Explore projects <span data-icon="arrow-right"></span></a>
+            <a class="btn btn--ghost btn--lg" href="lab.html#playground" data-nav><span data-icon="sliders"></span> Open the 3D Lab</a>
+          </div>
+          <ul class="hero__proof" aria-label="Project highlights">
+            <li><span data-icon="check-circle"></span> 7 linked pages</li>
+            <li><span data-icon="check-circle"></span> Vanilla JS + Three.js</li>
+            <li><span data-icon="check-circle"></span> Zero backend</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual" data-reveal="scale" style="--reveal-delay:140ms">
+          <div class="stage" id="hero-stage" role="img" aria-label="Interactive 3D neon torus-knot sculpture with a glowing wireframe core and particle shell. Move the pointer to tilt the scene.">
+            <div class="stage__glow" aria-hidden="true"></div>
+            <div class="stage__grid" aria-hidden="true"></div>
+            <div class="stage__ambient" aria-hidden="true"><span class="stage__ambient-ring"></span><span class="stage__ambient-orb"></span></div>
+            <canvas id="hero-canvas" class="stage__canvas" aria-hidden="true"></canvas>
+            <div class="stage__hud hud-chip hud-chip--top"><span class="live-dot" data-scene-dot></span><span data-scene-status>Live WebGL</span></div>
+            <div class="stage__hud hud-chip hud-chip--top-right"><strong>Three.js</strong> r152</div>
+            <div class="stage__hud hud-chip hud-chip--bottom">Move pointer · Tilt scene</div>
+          </div>
+          <div class="hud-float hud-float--a" aria-hidden="true">
+            <span class="hud-float__icon" data-icon="cube"></span>
+            <div><strong>Neon Core</strong><small>Torus-knot · additive tubes</small></div>
+          </div>
+          <div class="hud-float hud-float--b" aria-hidden="true">
+            <span class="hud-float__icon" data-icon="zap"></span>
+            <div><strong>DPR ≤ 1.75</strong><small>Eco mode pauses the loop</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI BENTO -->
+    <section class="section section--tight" id="metrics" aria-labelledby="metrics-title">
+      <div class="container">
+        <div class="section-head section-head--row" data-reveal>
+          <div>
+            <span class="eyebrow">01 — Proof in numbers</span>
+            <h2 id="metrics-title">A small site with measurable depth.</h2>
+          </div>
+          <p class="section-head__aside" style="max-width:36ch;color:var(--text-2);font-size:.9rem">Every number below is produced by the site itself. No mock analytics, no external services.</p>
+        </div>
+
+        <div class="bento">
+          <article class="kpi-card kpi-card--wide" data-reveal>
+            <div class="kpi-card__top"><span class="kpi-icon" data-icon="layout"></span><span class="kpi-index">/ 01</span></div>
+            <div class="kpi-value"><span data-count="7">0</span></div>
+            <p class="kpi-label">Linked pages, one shared shell</p>
+            <p class="kpi-note">Home, About, Skills, Projects, Schedule, Lab and Contact. Each page loads the same header, footer, command palette and theme engine.</p>
+            <div class="spark-bars" aria-hidden="true">
+              <span style="--h:36%"></span><span style="--h:48%"></span><span style="--h:42%"></span><span style="--h:64%"></span><span style="--h:58%"></span><span style="--h:76%"></span><span style="--h:70%"></span><span style="--h:92%"></span><span style="--h:84%"></span><span style="--h:100%"></span>
+            </div>
+          </article>
+          <article class="kpi-card" data-reveal style="--reveal-delay:70ms">
+            <div class="kpi-card__top"><span class="kpi-icon" data-icon="layers"></span><span class="kpi-index">/ 02</span></div>
+            <div class="kpi-value"><span data-count="6">0</span></div>
+            <p class="kpi-label">Case-study projects</p>
+            <p class="kpi-note">WebGL, data, IoT, applied AI and design.</p>
+          </article>
+          <article class="kpi-card" data-reveal style="--reveal-delay:120ms">
+            <div class="kpi-card__top"><span class="kpi-icon" data-icon="sparkles"></span><span class="kpi-index">/ 03</span></div>
+            <div class="kpi-value"><span data-count="13">0</span></div>
+            <p class="kpi-label">Documented skills</p>
+            <p class="kpi-note">Grouped into four stacks with animated rings.</p>
+          </article>
+          <article class="kpi-card" data-reveal style="--reveal-delay:170ms">
+            <div class="kpi-card__top"><span class="kpi-icon" data-icon="database"></span><span class="kpi-index">/ 04</span></div>
+            <div class="kpi-value"><span data-count="100">0</span><small>%</small></div>
+            <p class="kpi-label">Stored in your browser</p>
+            <p class="kpi-note">Tables, requests, registrations and preferences use localStorage.</p>
+          </article>
+          <article class="kpi-card" data-reveal style="--reveal-delay:220ms">
+            <div class="kpi-card__top"><span class="kpi-icon" data-icon="palette"></span><span class="kpi-index">/ 05</span></div>
+            <div class="kpi-value"><span data-count="3">0</span></div>
+            <p class="kpi-label">Accent themes</p>
+            <p class="kpi-note">Crimson-Obsidian, Cyber-Cyan and Amber-Gold.</p>
+          </article>
+          <article class="kpi-card" data-reveal style="--reveal-delay:270ms">
+            <div class="kpi-card__top"><span class="kpi-icon" data-icon="calendar"></span><span class="kpi-index">/ 06</span></div>
+            <div class="kpi-value"><span data-count="24">0</span></div>
+            <p class="kpi-label">Seed rows in the data tables</p>
+            <p class="kpi-note">14 deliverables and 10 evaluation benchmarks.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED MODULES -->
+    <section class="section" id="featured" aria-labelledby="featured-title">
+      <div class="container">
+        <div class="section-head section-head--row" data-reveal>
+          <div>
+            <span class="eyebrow">02 — Featured modules</span>
+            <h2 id="featured-title">Three systems doing the heavy lifting.</h2>
+            <p>Each module is a separate, readable JavaScript file. They talk through a tiny SP namespace instead of a framework.</p>
+          </div>
+          <div class="section-head__aside"><a class="btn btn--ghost btn--sm" href="about.html#architecture" data-nav>See the architecture <span data-icon="arrow-right"></span></a></div>
+        </div>
+        <div class="module-grid" id="featured-modules">
+          <noscript><p class="muted">Enable JavaScript to load the featured modules.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK DEMO -->
+    <section class="section section--flush-top" id="quick-demo" aria-labelledby="demo-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">03 — Quick demo actions</span>
+          <h2 id="demo-title">Open a live feature in one click.</h2>
+          <p>These are the four places to start a five-minute viva demo. Every action opens a working, seeded feature.</p>
+        </div>
+        <div class="demo-grid">
+          <a class="demo-action" href="projects.html#gallery" data-nav data-reveal>
+            <span class="demo-action__icon" data-icon="layers"></span>
+            <span class="demo-action__body"><strong>Project gallery</strong><span>Filter, search, 3D tilt and detail modals</span></span>
+            <span data-icon="arrow-right"></span>
+          </a>
+          <a class="demo-action" href="schedule.html#deliverables" data-nav data-reveal style="--reveal-delay:70ms">
+            <span class="demo-action__icon" data-icon="database"></span>
+            <span class="demo-action__body"><strong>Data command center</strong><span>Sort, filter, expand rows and export CSV</span></span>
+            <span data-icon="arrow-right"></span>
+          </a>
+          <a class="demo-action" href="lab.html#playground" data-nav data-reveal style="--reveal-delay:140ms">
+            <span class="demo-action__icon" data-icon="sliders"></span>
+            <span class="demo-action__body"><strong>Interactive lab</strong><span>Themes, density, tilt, assessment and sign-up</span></span>
+            <span data-icon="arrow-right"></span>
+          </a>
+          <a class="demo-action" href="contact.html#intake" data-nav data-reveal style="--reveal-delay:210ms">
+            <span class="demo-action__icon" data-icon="shield"></span>
+            <span class="demo-action__body"><strong>Validated intake</strong><span>Three steps, inline errors and JSON export</span></span>
+            <span data-icon="arrow-right"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOME SKILLS + CTA -->
+    <section class="section section--flush-top" aria-labelledby="stack-title">
+      <div class="container split split--wide-start">
+        <div class="glass-card glass-card--pad" data-reveal>
+          <div class="section-head" style="margin-bottom:1.2rem">
+            <span class="eyebrow">04 — Core stack</span>
+            <h2 id="stack-title" style="font-size:var(--fs-h3);max-width:none">Five strongest tools, updated from the skills page data.</h2>
+          </div>
+          <div class="home-skills" id="home-skills">
+            <noscript><p class="muted">Enable JavaScript to load the skill bars.</p></noscript>
+          </div>
+        </div>
+        <div class="cta-band" data-reveal="right">
+          <div>
+            <span class="eyebrow">Ready for the defense?</span>
+            <h2>See the whole system, not just a screenshot.</h2>
+            <p>Start with the milestone story, then test a table, a form and the Low-RAM Eco toggle live.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="about.html#timeline" data-nav>Meet the journey <span data-icon="arrow-right"></span></a>
+            <a class="btn btn--ghost" href="contact.html#submissions" data-nav>Saved requests</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js" defer onerror="this.onerror=null;this.src='https://unpkg.com/three@0.152.2/build/three.min.js'"></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/three-scene.js" defer></script>
+  <script src="components/navbar.js" defer></script>
+  <script src="js/tables.js" defer></script>
+  <script src="js/forms.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

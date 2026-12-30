@@ -1,0 +1,116 @@
+/* ==========================================================================
+   Skill Proof 3D — Motion, Reveals & Performance
+   All motion uses transform/opacity. Reduced-motion turns everything off.
+   ========================================================================== */
+
+/* Scroll reveal (IntersectionObserver)
+   Uses the independent translate/scale properties so hover transforms and
+   3D tilt on the same element keep working after the reveal finishes. */
+[data-reveal] {
+  opacity: 0;
+  translate: 0 22px;
+  transition:
+    opacity 720ms var(--ease-out) var(--reveal-delay, 0ms),
+    translate 720ms var(--ease-out) var(--reveal-delay, 0ms),
+    scale 720ms var(--ease-out) var(--reveal-delay, 0ms);
+}
+[data-reveal="left"] { translate: -26px 0; }
+[data-reveal="right"] { translate: 26px 0; }
+[data-reveal="scale"] { translate: 0 14px; scale: 0.95; }
+[data-reveal].is-visible {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+
+/* Keyframes */
+@keyframes wordRise {
+  from { opacity: 0; transform: translate3d(0, 110%, 0) rotate(4deg); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) rotate(0); }
+}
+@keyframes textShine {
+  0% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+  100% { background-position: 0% center; }
+}
+@keyframes floatY {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+@keyframes livePulse {
+  0% { box-shadow: 0 0 0 0 rgb(var(--success-rgb) / 0.6); }
+  70% { box-shadow: 0 0 0 7px rgb(var(--success-rgb) / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(var(--success-rgb) / 0); }
+}
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.8); opacity: 0.65; }
+}
+@keyframes ripple {
+  to { transform: scale(2.8); opacity: 0; }
+}
+@keyframes ambientSpin {
+  0% { transform: rotate(0deg) scale(1); border-radius: 46% 54% 52% 48% / 50% 46% 54% 50%; }
+  50% { transform: rotate(180deg) scale(1.06); border-radius: 54% 46% 48% 52% / 46% 54% 50% 50%; }
+  100% { transform: rotate(360deg) scale(1); border-radius: 46% 54% 52% 48% / 50% 46% 54% 50%; }
+}
+@keyframes ToastIn {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.97); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.97); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes toastOut {
+  to { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.97); }
+}
+@keyframes bump {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Hover depth helpers */
+.lift { transition: transform var(--t-base) var(--ease-out), box-shadow var(--t-base), border-color var(--t-base); }
+.lift:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+/* View transitions API (progressive enhancement) */
+@view-transition { navigation: auto; }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] { opacity: 1 !important; translate: none !important; scale: none !important; }
+  .skill-ring .ring-value { stroke-dasharray: var(--val, 0) 100; }
+  .compare-bar span { transform: scaleX(1); }
+  .hero__title .word, .hero__title .grad { animation: none !important; opacity: 1; transform: none; }
+  .hud-float, .stage__ambient-orb { animation: none !important; }
+  .project-card, .tilt-demo__card { transform: none !important; }
+}
+
+/* Low-RAM Eco mode — remove decorative motion, keep layout stable */
+body[data-perf="eco"] .hud-float,
+body[data-perf="eco"] .stage__ambient-orb,
+body[data-perf="eco"] .hero__title .grad { animation: none !important; }
+body[data-perf="eco"] .eyebrow--dot::before { animation: none; }
+body[data-perf="eco"] .project-card { transform: none !important; transition: border-color var(--t-base), box-shadow var(--t-base); }
+body[data-perf="eco"] .glare { display: none; }
+body[data-perf="eco"] [data-reveal] { transition-duration: 300ms; }
+body[data-perf="eco"] .hud-float { box-shadow: none; }
+
+/* Page entry animation for inner content */
+@keyframes pageEnter {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.page-enter { animation: pageEnter 520ms var(--ease-out) both; }

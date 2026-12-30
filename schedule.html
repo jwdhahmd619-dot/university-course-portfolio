@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="crimson">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schedule — Skill Proof 3D · Data Command Center</title>
+  <meta name="description" content="Course deliverables and the weighted evaluation matrix with live search, multi-column sorting, status filters, expandable rows, pagination and CSV export.">
+  <meta name="theme-color" content="#0b0710">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+<body data-page="schedule">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header"></div>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero" id="top">
+      <div class="container page-hero__inner">
+        <p class="eyebrow eyebrow--dot">Data command center</p>
+        <h1>Every deliverable and benchmark, <em>on the record.</em></h1>
+        <p>Two semantic tables powered by one reusable DataTable class. Search instantly, filter by status, sort one or several columns, expand a row for notes, and export exactly what you see to CSV.</p>
+        <div class="page-hero__meta">
+          <span class="meta-chip"><span data-icon="calendar"></span> 14 deliverables</span>
+          <span class="meta-chip"><span data-icon="chart"></span> 10 weighted benchmarks</span>
+          <span class="meta-chip"><span data-icon="download"></span> CSV export</span>
+          <span class="meta-chip"><span data-icon="database"></span> localStorage backed</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-label="Schedule summary">
+      <div class="container">
+        <div class="mini-kpis">
+          <div class="mini-kpi" data-reveal>
+            <span class="mini-kpi__icon" data-icon="calendar"></span>
+            <div><strong id="kpi-total">14</strong><span>Total deliverables</span></div>
+          </div>
+          <div class="mini-kpi" data-reveal style="--reveal-delay:60ms">
+            <span class="mini-kpi__icon" data-icon="check-circle"></span>
+            <div><strong id="kpi-done">6</strong><span>Completed milestones</span></div>
+          </div>
+          <div class="mini-kpi" data-reveal style="--reveal-delay:120ms">
+            <span class="mini-kpi__icon" data-icon="clock"></span>
+            <div><strong id="kpi-active">4</strong><span>Active or overdue</span></div>
+          </div>
+          <div class="mini-kpi" data-reveal style="--reveal-delay:180ms">
+            <span class="mini-kpi__icon" data-icon="chart"></span>
+            <div><strong><span id="kpi-weighted">89.0</span><small style="font-size:.55em;color:var(--text-3)"> / 100</small></strong><span>Weighted evaluation score</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DELIVERABLES -->
+    <section class="section section--flush-top" id="deliverables" aria-labelledby="deliverables-title">
+      <div class="container">
+        <div class="section-head section-head--row" data-reveal>
+          <div>
+            <span class="eyebrow">01 — Course deliverables &amp; milestones</span>
+            <h2 id="deliverables-title">The plan I am actually tracking.</h2>
+            <p>Fourteen rows across coursework, IEEE activity and quality passes. Click a chevron to open the scope and checklist. Hold <span class="kbd">Shift</span> while clicking a column header to add a second or third sort key.</p>
+          </div>
+          <div class="section-head__aside">
+            <button type="button" class="btn btn--danger btn--sm" id="reset-demo"><span data-icon="rotate"></span> Reset demo data</button>
+          </div>
+        </div>
+        <div id="deliverables-table" data-reveal>
+          <noscript><p class="muted">Enable JavaScript to load the deliverables table.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENCHMARKS -->
+    <section class="section" id="benchmarks" aria-labelledby="benchmarks-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">02 — Benchmark &amp; evaluation matrix</span>
+          <h2 id="benchmarks-title">Ten weighted checks. One honest score.</h2>
+          <p>The weights add up to 100%. "Gap" is score minus target, so a negative number is where the next sprint goes. Open any row for evidence notes and the next action.</p>
+        </div>
+        <div id="benchmarks-table" data-reveal>
+          <noscript><p class="muted">Enable JavaScript to load the evaluation matrix.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--flush-top">
+      <div class="container">
+        <div class="cta-band" data-reveal>
+          <div>
+            <span class="eyebrow">Data in action</span>
+            <h2>Tables describe the work. The lab lets you shape it.</h2>
+            <p>Change the accent, density, tilt and glow, take the five-statement self-assessment and reserve a workshop seat. Everything saves locally and resets from the button above.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="lab.html#playground" data-nav>Open the lab <span data-icon="arrow-right"></span></a>
+            <a class="btn btn--ghost" href="contact.html#intake" data-nav>Send a request</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js" defer onerror="this.onerror=null;this.src='https://unpkg.com/three@0.152.2/build/three.min.js'"></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/three-scene.js" defer></script>
+  <script src="components/navbar.js" defer></script>
+  <script src="js/tables.js" defer></script>
+  <script src="js/forms.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="crimson">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skills — Skill Proof 3D · Capability Matrix</title>
+  <meta name="description" content="Categorized technical stack with animated SVG radial progress rings, comparison cards and an interactive proficiency simulator.">
+  <meta name="theme-color" content="#0b0710">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+<body data-page="skills">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header"></div>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero" id="top">
+      <div class="container page-hero__inner">
+        <p class="eyebrow eyebrow--dot">Capability matrix</p>
+        <h1>Skills you can <em>inspect</em>, not just trust.</h1>
+        <p>Thirteen capabilities across four stacks. Filter the rings, compare today against the semester target, then move the simulator sliders to see how practice hours change the estimate.</p>
+        <div class="page-hero__meta">
+          <span class="meta-chip"><span data-icon="sparkles"></span> 13 skills · 4 stacks</span>
+          <span class="meta-chip"><span data-icon="chart"></span> Animated SVG rings</span>
+          <span class="meta-chip"><span data-icon="sliders"></span> Saved simulator profile</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATRIX -->
+    <section class="section section--tight" id="matrix" aria-labelledby="matrix-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">01 — Technical stack</span>
+          <h2 id="matrix-title">Filter by stack. Read the ring.</h2>
+          <p>Each ring animates from zero when its card scrolls into view. The percentage is my self-assessment based on shipped coursework, labs and IEEE activities.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter skills by category" data-reveal>
+          <div class="filter-chips" id="skill-filters">
+            <button type="button" class="filter-chip is-active" data-skill-cat="all" aria-pressed="true">All Skills <span class="filter-count" data-skill-count="all">13</span></button>
+            <button type="button" class="filter-chip" data-skill-cat="frontend" aria-pressed="false">Frontend <span class="filter-count" data-skill-count="frontend">4</span></button>
+            <button type="button" class="filter-chip" data-skill-cat="threed" aria-pressed="false">3D &amp; Motion <span class="filter-count" data-skill-count="threed">4</span></button>
+            <button type="button" class="filter-chip" data-skill-cat="data" aria-pressed="false">Data &amp; Backend <span class="filter-count" data-skill-count="data">3</span></button>
+            <button type="button" class="filter-chip" data-skill-cat="engineering" aria-pressed="false">Engineering <span class="filter-count" data-skill-count="engineering">2</span></button>
+          </div>
+          <p class="field-help" style="margin:0">Tap a stack to rebuild the grid.</p>
+        </div>
+
+        <div class="skills-grid" id="skills-grid" aria-live="polite">
+          <noscript><p class="muted">Enable JavaScript to view the capability matrix.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">02 — Where I am vs where I am going</span>
+          <h2 id="compare-title">Three comparison cards, one honest target.</h2>
+          <p>The bright bar is today. The soft bar is the target I set for the end of this semester. The gap is small enough to be reachable and large enough to keep me working.</p>
+        </div>
+        <div class="compare-grid" id="compare-grid">
+          <noscript><p class="muted">Enable JavaScript to load the comparison cards.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIMULATOR -->
+    <section class="section section--flush-top" id="simulator" aria-labelledby="sim-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">03 — Proficiency simulator</span>
+          <h2 id="sim-title">What would one more project do for you?</h2>
+          <p>Move the sliders. The score, level and three sub-skills update instantly, and your profile is saved to localStorage so it is still here when you return.</p>
+        </div>
+
+        <div class="sim-card" data-reveal>
+          <div class="sim-controls">
+            <div class="range-field">
+              <div class="range-field__top">
+                <label for="sim-hours">Practice hours per week</label>
+                <output for="sim-hours" data-sim-out="hours">8 hrs / week</output>
+              </div>
+              <input type="range" id="sim-hours" min="1" max="25" step="1" value="8" aria-describedby="sim-hours-hint">
+              <span class="range-field__hint" id="sim-hours-hint">Coding, reading docs or building small features outside class.</span>
+            </div>
+            <div class="range-field">
+              <div class="range-field__top">
+                <label for="sim-projects">Completed projects</label>
+                <output for="sim-projects" data-sim-out="projects">3</output>
+              </div>
+              <input type="range" id="sim-projects" min="0" max="10" step="1" value="3" aria-describedby="sim-projects-hint">
+              <span class="range-field__hint" id="sim-projects-hint">Projects that went past "it works on my machine" to a finished demo.</span>
+            </div>
+            <div class="range-field">
+              <div class="range-field__top">
+                <label for="sim-reviews">Peer and mentor reviews</label>
+                <output for="sim-reviews" data-sim-out="reviews">4</output>
+              </div>
+              <input type="range" id="sim-reviews" min="0" max="10" step="1" value="4" aria-describedby="sim-reviews-hint">
+              <span class="range-field__hint" id="sim-reviews-hint">Code reviews, design critiques or IEEE workshop feedback rounds.</span>
+            </div>
+            <div class="field">
+              <label for="sim-level">Average project difficulty</label>
+              <div class="input-wrap">
+                <select id="sim-level">
+                  <option value="basic">Basic — course exercises and static pages</option>
+                  <option value="mid" selected>Intermediate — multi-page apps and APIs</option>
+                  <option value="advanced">Advanced — real-time 3D, state and performance</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" class="btn btn--ghost btn--sm sim-reset" id="sim-reset"><span data-icon="rotate"></span> Reset to starting profile</button>
+          </div>
+
+          <div class="sim-output" aria-live="polite">
+            <div class="sim-score-row">
+              <div class="sim-gauge" role="img" aria-label="Estimated proficiency score out of 100">
+                <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                  <circle class="g-track" cx="50" cy="50" r="42" pathLength="100"></circle>
+                  <circle class="g-value" id="sim-ring" cx="50" cy="50" r="42" pathLength="100" style="stroke-dasharray:0 100"></circle>
+                </svg>
+                <span class="sim-gauge__num"><span id="sim-score">0</span><small>OF 100</small></span>
+              </div>
+              <div class="sim-level-wrap">
+                <span class="sim-level" id="sim-level-label">Developing</span>
+                <p id="sim-text">Move a slider to estimate your current level.</p>
+              </div>
+            </div>
+            <ul class="sim-breakdown" aria-label="Sub-skill estimates">
+              <li>
+                <div class="sim-breakdown__top"><span>Interface fundamentals</span><strong id="sim-b-ui">0%</strong></div>
+                <div class="sim-track"><span data-sim-bar="ui" style="--w:0%"></span></div>
+              </li>
+              <li>
+                <div class="sim-breakdown__top"><span>Project execution</span><strong id="sim-b-projects">0%</strong></div>
+                <div class="sim-track"><span data-sim-bar="projects" style="--w:0%"></span></div>
+              </li>
+              <li>
+                <div class="sim-breakdown__top"><span>Review &amp; collaboration</span><strong id="sim-b-team">0%</strong></div>
+                <div class="sim-track"><span data-sim-bar="team" style="--w:0%"></span></div>
+              </li>
+            </ul>
+            <p class="sim-note"><span data-icon="check-circle"></span> Saved automatically to this browser's localStorage.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--flush-top">
+      <div class="container">
+        <div class="cta-band" data-reveal>
+          <div>
+            <span class="eyebrow">Put the skills to work</span>
+            <h2>Rings are claims. Projects are evidence.</h2>
+            <p>Open the project gallery to see the six builds behind these numbers, including the 3D hero, the data tables and this page's simulator.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="projects.html#gallery" data-nav>View projects <span data-icon="arrow-right"></span></a>
+            <a class="btn btn--ghost" href="lab.html#assessment" data-nav>Self-assessment</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js" defer onerror="this.onerror=null;this.src='https://unpkg.com/three@0.152.2/build/three.min.js'"></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/three-scene.js" defer></script>
+  <script src="components/navbar.js" defer></script>
+  <script src="js/tables.js" defer></script>
+  <script src="js/forms.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
