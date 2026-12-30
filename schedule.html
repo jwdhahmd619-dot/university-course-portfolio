@@ -22,7 +22,7 @@
   <main id="main" tabindex="-1">
     <section class="page-hero" id="top">
       <div class="container page-hero__inner">
-        <p class="eyebrow eyebrow--dot">Data command center</p>
+        <p eyebrow eyebrow--dot data-i18n="featured_desc">Data command center</p>
         <h1>Every deliverable and benchmark, <em>on the record.</em></h1>
         <p>Two semantic tables powered by one reusable DataTable class. Search instantly, filter by status, sort one or several columns, expand a row for notes, and export exactly what you see to CSV.</p>
         <div class="page-hero__meta">
@@ -64,14 +64,14 @@
           <div>
             <span class="eyebrow">01 — Course deliverables &amp; milestones</span>
             <h2 id="deliverables-title">The plan I am actually tracking.</h2>
-            <p>Fourteen rows across coursework, IEEE activity and quality passes. Click a chevron to open the scope and checklist. Hold <span class="kbd">Shift</span> while clicking a column header to add a second or third sort key.</p>
+            <p>Fourteen rows across coursework, IEEE activity and quality passes. Click a chevron to open the scope and checklist. Hold <span kbd data-i18n="featured_desc">Shift</span> while clicking a column header to add a second or third sort key.</p>
           </div>
           <div class="section-head__aside">
             <button type="button" class="btn btn--danger btn--sm" id="reset-demo"><span data-icon="rotate"></span> Reset demo data</button>
           </div>
         </div>
         <div id="deliverables-table" data-reveal>
-          <noscript><p class="muted">Enable JavaScript to load the deliverables table.</p></noscript>
+          <noscript><p muted data-i18n="featured_desc">Enable JavaScript to load the deliverables table.</p></noscript>
         </div>
       </div>
     </section>
@@ -85,7 +85,7 @@
           <p>The weights add up to 100%. "Gap" is score minus target, so a negative number is where the next sprint goes. Open any row for evidence notes and the next action.</p>
         </div>
         <div id="benchmarks-table" data-reveal>
-          <noscript><p class="muted">Enable JavaScript to load the evaluation matrix.</p></noscript>
+          <noscript><p muted data-i18n="featured_desc">Enable JavaScript to load the evaluation matrix.</p></noscript>
         </div>
       </div>
     </section>
@@ -113,6 +113,8 @@
   <script src="js/storage.js" defer></script>
   <script src="js/ui.js" defer></script>
   <script src="js/three-scene.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/icons3d.js" defer></script>
   <script src="components/navbar.js" defer></script>
   <script src="js/tables.js" defer></script>
   <script src="js/forms.js" defer></script>

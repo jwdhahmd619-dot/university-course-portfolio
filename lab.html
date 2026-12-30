@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="crimson">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab — Skill Proof 3D · Interactive Sandbox</title>
+  <meta name="description" content="Live theme presets, Three.js density and tilt controls, a defense self-assessment and a localStorage-backed workshop registration builder.">
+  <meta name="theme-color" content="#0b0710">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+<body data-page="lab">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header"></div>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero" id="top">
+      <div class="container page-hero__inner">
+        <p eyebrow eyebrow--dot data-i18n="featured_desc">Interactive sandbox</p>
+        <h1>A lab where the <em>tokens are alive.</em></h1>
+        <p>Switch the accent preset, reshape the particle shell and tune the tilt and glow. The scene, cards and header react immediately, and every preference is saved on this device.</p>
+        <div class="page-hero__meta">
+          <span class="meta-chip"><span data-icon="palette"></span> 3 accent presets</span>
+          <span class="meta-chip"><span data-icon="sliders"></span> Live 3D controls</span>
+          <span class="meta-chip"><span data-icon="shield"></span> Self-assessment</span>
+          <span class="meta-chip"><span data-icon="calendar"></span> Workshop registration</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAYGROUND -->
+    <section class="section section--tight" id="playground" aria-labelledby="playground-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">01 — Playground</span>
+          <h2 id="playground-title">Theme, density, tilt and glow.</h2>
+          <p>The controls write to CSS custom properties and to the Three.js scene. The preview card below uses the same <code tag data-i18n="featured_desc">data-tilt</code> behaviour as the project gallery.</p>
+        </div>
+
+        <div class="lab-grid">
+          <div class="lab-stage-wrap" data-reveal="left">
+            <div class="stage stage--compact" id="lab-stage" role="img" aria-label="Live 3D preview of the neon torus-knot sculpture driven by the lab controls.">
+              <div class="stage__glow" aria-hidden="true"></div>
+              <div class="stage__grid" aria-hidden="true"></div>
+              <div class="stage__ambient" aria-hidden="true"><span class="stage__ambient-ring"></span><span class="stage__ambient-orb"></span></div>
+              <canvas id="lab-canvas" class="stage__canvas" aria-hidden="true"></canvas>
+              <div class="stage__hud hud-chip hud-chip--top"><span class="live-dot" data-scene-dot></span><span data-scene-status>Live WebGL</span></div>
+              <div class="stage__hud hud-chip hud-chip--top-right"><strong>Lab preview</strong> r152</div>
+            </div>
+            <div class="tilt-demo">
+              <div class="tilt-demo__card" data-tilt>
+                <strong>Tilt test card</strong>
+                <p>Hover or move your pointer across this card. Higher tilt strength makes the perspective stronger on the gallery cards too.</p>
+                <span class="glare" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-controls" data-reveal="right">
+            <div class="control-group">
+              <div class="control-group__label"><span>Accent preset</span><span>html[data-theme]</span></div>
+              <div class="preset-grid" role="group" aria-label="Accent theme preset">
+                <button type="button" class="preset-btn is-active" data-preset="crimson" aria-pressed="true">
+                  <span class="preset-swatch" aria-hidden="true"></span><strong>Crimson-Obsidian</strong><small>#ff2e55</small>
+                </button>
+                <button type="button" class="preset-btn" data-preset="cyan" aria-pressed="false">
+                  <span class="preset-swatch" aria-hidden="true"></span><strong>Cyber-Cyan</strong><small>#00e5ff</small>
+                </button>
+                <button type="button" class="preset-btn" data-preset="gold" aria-pressed="false">
+                  <span class="preset-swatch" aria-hidden="true"></span><strong>Amber-Gold</strong><small>#ffb703</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-group__label"><span>3D scene controls</span><span>saved locally</span></div>
+              <div class="range-field">
+                <div class="range-field__top"><label for="lab-density">Particle density</label><output for="lab-density" data-lab-out="density">65%</output></div>
+                <input type="range" id="lab-density" min="20" max="100" step="5" value="65">
+                <span class="range-field__hint">Rebuilds the particle shell around the torus-knot.</span>
+              </div>
+              <div class="range-field" style="margin-top:.9rem">
+                <div class="range-field__top"><label for="lab-tilt">Tilt strength</label><output for="lab-tilt" data-lab-out="tilt">9°</output></div>
+                <input type="range" id="lab-tilt" min="0" max="18" step="1" value="9">
+                <span class="range-field__hint">Sets <code class="tag">--tilt-max</code> for project and test cards.</span>
+              </div>
+              <div class="range-field" style="margin-top:.9rem">
+                <div class="range-field__top"><label for="lab-glow">Glow strength</label><output for="lab-glow" data-lab-out="glow">70%</output></div>
+                <input type="range" id="lab-glow" min="20" max="120" step="5" value="70">
+                <span class="range-field__hint">Controls the CSS halo behind the canvas.</span>
+              </div>
+            </div>
+
+            <div class="lab-readouts" aria-label="Current lab values">
+              <div class="readout"><span>Density</span><strong data-readout="density">65%</strong></div>
+              <div class="readout"><span>Tilt</span><strong data-readout="tilt">9°</strong></div>
+              <div class="readout"><span>Glow</span><strong data-readout="glow">0.70×</strong></div>
+            </div>
+            <button type="button" class="btn btn--ghost btn--sm" id="lab-reset"><span data-icon="rotate"></span> Reset lab to defaults</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ASSESSMENT + REGISTRATION -->
+    <section class="section" aria-label="Assessment and workshop registration">
+      <div class="container lab-panels">
+        <article class="panel" id="assessment" data-reveal>
+          <div class="panel__head">
+            <div>
+              <span class="eyebrow">02 — Self-assessment</span>
+              <h3 style="margin-top:.5rem">Could you defend this project today?</h3>
+              <p>Tick every statement you can honestly explain and demonstrate. Each statement is worth 20 points.</p>
+            </div>
+          </div>
+          <div class="assess-list" id="assess-list">
+            <noscript><p muted data-i18n="featured_desc">Enable JavaScript to load the assessment.</p></noscript>
+          </div>
+          <div class="assess-result" aria-live="polite">
+            <div class="assess-result__score"><span id="assess-score">0<small>/100</small></span></div>
+            <div class="assess-result__text"><strong id="assess-label">Not started</strong><span id="assess-text">Tick each statement you can already do. The score updates as you go.</span></div>
+            <div class="assess-meter" role="presentation"><span id="assess-meter-bar" style="--w:0%"></span></div>
+          </div>
+          <div class="panel-actions">
+            <button type="button" class="btn btn--primary btn--sm" id="assess-save"><span data-icon="check"></span> Save result</button>
+            <span class="saved-note" id="assess-saved">Not saved yet</span>
+          </div>
+        </article>
+
+        <article class="panel" id="register" data-reveal style="--reveal-delay:100ms">
+          <div class="panel__head">
+            <div>
+              <span class="eyebrow">03 — Registration builder</span>
+              <h3 style="margin-top:.5rem">Reserve a seat in an upcoming session.</h3>
+              <p>Three fields, validated inline and stored in localStorage. Remove a registration at any time.</p>
+            </div>
+          </div>
+          <form id="lab-register-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="reg-name">Full name <span class="req" aria-hidden="true">*</span></label>
+                <div class="input-wrap"><span data-icon="user"></span>
+                  <input type="text" id="reg-name" name="regName" autocomplete="name" maxlength="60" placeholder="e.g. Layan Haddad" aria-describedby="err-reg-name">
+                </div>
+                <p field-error data-i18n="featured_desc" id="err-reg-name" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="reg-email">Email address <span class="req" aria-hidden="true">*</span></label>
+                <div class="input-wrap"><span data-icon="mail"></span>
+                  <input type="email" id="reg-email" name="regEmail" autocomplete="email" maxlength="120" placeholder="name@example.com" aria-describedby="err-reg-email">
+                </div>
+                <p field-error data-i18n="featured_desc" id="err-reg-email" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="reg-session">Workshop session <span class="req" aria-hidden="true">*</span></label>
+                <div class="input-wrap"><span data-icon="calendar"></span>
+                  <select id="reg-session" name="regSession" aria-describedby="err-reg-session">
+                    <option value="">Choose a session…</option>
+                  </select>
+                </div>
+                <p field-error data-i18n="featured_desc" id="err-reg-session" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="form-actions">
+              <span class="field-help">No data leaves this browser.</span>
+              <button type="submit" class="btn btn--primary" id="reg-submit"><span data-icon="send"></span> Reserve my seat</button>
+            </div>
+          </form>
+
+          <div style="margin-top:1.3rem">
+            <p sub-count data-i18n="featured_desc" id="registrations-count" aria-live="polite"><strong>0</strong> reserved seats on this device</p>
+            <div class="subs-list subs-list--single" id="registrations-list"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--flush-top">
+      <div class="container">
+        <div class="cta-band" data-reveal>
+          <div>
+            <span class="eyebrow">One more step</span>
+            <h2>Like the theme you picked? Send a request.</h2>
+            <p>The contact page validates a full three-step request, saves it beside the registrations from this page, and exports everything to JSON.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="contact.html#intake" data-nav>Open intake form <span data-icon="arrow-right"></span></a>
+            <a class="btn btn--ghost" href="schedule.html#deliverables" data-nav>Reset demo data</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js" defer onerror="this.onerror=null;this.src='https://unpkg.com/three@0.152.2/build/three.min.js'"></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/three-scene.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/icons3d.js" defer></script>
+  <script src="components/navbar.js" defer></script>
+  <script src="js/tables.js" defer></script>
+  <script src="js/forms.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

@@ -22,7 +22,7 @@
   <main id="main" tabindex="-1">
     <section class="page-hero" id="top">
       <div class="container page-hero__inner">
-        <p class="eyebrow eyebrow--dot">3D lab &amp; gallery</p>
+        <p eyebrow eyebrow--dot data-i18n="featured_desc">3D lab &amp; gallery</p>
         <h1>Six builds. Each one taught me <em>something new.</em></h1>
         <p>Filter by category, search by stack or role, then open any card for specifications, live preview metrics and architecture notes. Hover a card slowly to see the 3D tilt and the glare follow your cursor.</p>
         <div class="page-hero__meta">
@@ -64,9 +64,9 @@
           </div>
         </div>
 
-        <p class="result-note" id="project-result" aria-live="polite">Showing 6 of 6 projects</p>
+        <p result-note data-i18n="featured_desc" id="project-result" aria-live="polite">Showing 6 of 6 projects</p>
         <div class="projects-grid" id="projects-grid">
-          <noscript><p class="muted">Enable JavaScript to load the project gallery.</p></noscript>
+          <noscript><p muted data-i18n="featured_desc">Enable JavaScript to load the project gallery.</p></noscript>
         </div>
       </div>
     </section>
@@ -94,6 +94,8 @@
   <script src="js/storage.js" defer></script>
   <script src="js/ui.js" defer></script>
   <script src="js/three-scene.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/icons3d.js" defer></script>
   <script src="components/navbar.js" defer></script>
   <script src="js/tables.js" defer></script>
   <script src="js/forms.js" defer></script>

@@ -22,7 +22,7 @@
   <main id="main" tabindex="-1">
     <section class="page-hero" id="top">
       <div class="container page-hero__inner">
-        <p class="eyebrow eyebrow--dot">Capability matrix</p>
+        <p eyebrow eyebrow--dot data-i18n="featured_desc">Capability matrix</p>
         <h1>Skills you can <em>inspect</em>, not just trust.</h1>
         <p>Thirteen capabilities across four stacks. Filter the rings, compare today against the semester target, then move the simulator sliders to see how practice hours change the estimate.</p>
         <div class="page-hero__meta">
@@ -50,11 +50,11 @@
             <button type="button" class="filter-chip" data-skill-cat="data" aria-pressed="false">Data &amp; Backend <span class="filter-count" data-skill-count="data">3</span></button>
             <button type="button" class="filter-chip" data-skill-cat="engineering" aria-pressed="false">Engineering <span class="filter-count" data-skill-count="engineering">2</span></button>
           </div>
-          <p class="field-help" style="margin:0">Tap a stack to rebuild the grid.</p>
+          <p field-help data-i18n="featured_desc" style="margin:0">Tap a stack to rebuild the grid.</p>
         </div>
 
         <div class="skills-grid" id="skills-grid" aria-live="polite">
-          <noscript><p class="muted">Enable JavaScript to view the capability matrix.</p></noscript>
+          <noscript><p muted data-i18n="featured_desc">Enable JavaScript to view the capability matrix.</p></noscript>
         </div>
       </div>
     </section>
@@ -68,7 +68,7 @@
           <p>The bright bar is today. The soft bar is the target I set for the end of this semester. The gap is small enough to be reachable and large enough to keep me working.</p>
         </div>
         <div class="compare-grid" id="compare-grid">
-          <noscript><p class="muted">Enable JavaScript to load the comparison cards.</p></noscript>
+          <noscript><p muted data-i18n="featured_desc">Enable JavaScript to load the comparison cards.</p></noscript>
         </div>
       </div>
     </section>
@@ -149,7 +149,7 @@
                 <div class="sim-track"><span data-sim-bar="team" style="--w:0%"></span></div>
               </li>
             </ul>
-            <p class="sim-note"><span data-icon="check-circle"></span> Saved automatically to this browser's localStorage.</p>
+            <p sim-note data-i18n="featured_desc"><span data-icon="check-circle"></span> Saved automatically to this browser's localStorage.</p>
           </div>
         </div>
       </div>
@@ -178,6 +178,8 @@
   <script src="js/storage.js" defer></script>
   <script src="js/ui.js" defer></script>
   <script src="js/three-scene.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/icons3d.js" defer></script>
   <script src="components/navbar.js" defer></script>
   <script src="js/tables.js" defer></script>
   <script src="js/forms.js" defer></script>

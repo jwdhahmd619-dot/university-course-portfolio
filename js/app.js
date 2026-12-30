@@ -84,7 +84,7 @@
       SP.scenes.push(scene);
     }
 
-    var featured = byId("featured-projects");
+    var featured = byId("featured-modules");
     if (featured) {
       featured.innerHTML = SP.data.projects.slice(0, 3).map(function (project, index) {
         return projectCardHTML(project, index, "home");
@@ -500,7 +500,7 @@
         },
         {
           key: "score", label: "Score", sortable: true, type: "number",
-          render: function (row) { return '<strong class="num" style="color:var(--text)">' + row.score + "</strong><span class="muted"> / 100</span>"; },
+          render: function (row) { return '<strong class="num" style="color:var(--text)">' + row.score + '</strong><span class="muted"> / 100</span>'; },
           csv: function (row) { return row.score; }
         },
         {
@@ -839,6 +839,4 @@
 
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", boot);
   else boot();
-})();
-
 })();

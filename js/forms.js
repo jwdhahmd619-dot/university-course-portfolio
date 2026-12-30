@@ -683,5 +683,3 @@
     submissionsManager: null
   };
 })();
-
-})();

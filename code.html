@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="crimson">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Source Code — Skill Proof 3D</title>
+  <meta name="description" content="Browse, read and copy the complete source code of this website: every HTML page, stylesheet and JavaScript module, with syntax highlighting.">
+  <meta name="theme-color" content="#0b0710">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+<body data-page="code">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header"></div>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero" id="top">
+      <div class="container page-hero__inner">
+        <p class="eyebrow eyebrow--dot">Source code</p>
+        <h1>Read the site <em>inside the site.</em></h1>
+        <p>Every HTML page, stylesheet and JavaScript module of this project, fetched live from the deployed files. Pick a file, read the highlighted source, copy it, or download it.</p>
+        <div class="page-hero__meta">
+          <span class="meta-chip"><span data-icon="code"></span> 21 files</span>
+          <span class="meta-chip"><span data-icon="eye"></span> Live syntax highlighting</span>
+          <span class="meta-chip"><span data-icon="download"></span> Copy & download</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="viewer" aria-labelledby="viewer-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">01 — File browser</span>
+          <h2 id="viewer-title">Pick a file on the left, read it on the right.</h2>
+          <p>The files are fetched from this exact deployment, so what you read is what you run. The viewer adds zero build steps: it is a plain page with a fetch loop and a tiny highlighter.</p>
+        </div>
+
+        <div class="code-viewer" id="code-viewer" data-reveal>
+          <aside class="code-sidebar" aria-label="Project files">
+            <div class="code-search">
+              <span data-icon="search"></span>
+              <input type="search" id="code-file-search" placeholder="Filter files…" aria-label="Filter files" autocomplete="off">
+            </div>
+            <div class="code-file-list" id="code-file-list" role="listbox" aria-label="Files"></div>
+          </aside>
+          <div class="code-main">
+            <div class="code-toolbar">
+              <div class="code-filemeta">
+                <strong id="code-file-name">index.html</strong>
+                <span class="code-file-info" id="code-file-info">Select a file</span>
+              </div>
+              <div class="code-actions">
+                <button type="button" class="btn btn--soft btn--sm" id="code-copy"><span data-icon="check-circle"></span> Copy</button>
+                <button type="button" class="btn btn--ghost btn--sm" id="code-download"><span data-icon="download"></span> Download</button>
+              </div>
+            </div>
+            <div class="code-frame">
+              <pre class="code-pre" id="code-pre" tabindex="0"><code id="code-body" class="code-body">Loading…</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <style>
+    .code-viewer { display: grid; grid-template-columns: 280px 1fr; gap: 1.1rem; min-height: 520px; margin-top: 1.4rem; }
+    .code-sidebar { display: flex; flex-direction: column; gap: .8rem; background: var(--glass, rgba(255,255,255,.04)); border: 1px solid rgba(255,255,255,.09); border-radius: 18px; padding: .9rem; position: sticky; top: 90px; max-height: calc(100vh - 120px); }
+    .code-search { display: flex; align-items: center; gap: .5rem; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.1); border-radius: 10px; padding: .5rem .7rem; color: var(--text-2); }
+    .code-search input { background: none; border: 0; color: var(--text); width: 100%; font: inherit; font-size: .85rem; outline: none; }
+    .code-file-list { overflow-y: auto; display: flex; flex-direction: column; gap: .25rem; }
+    .code-file { display: flex; align-items: center; gap: .55rem; width: 100%; text-align: start; background: none; border: 1px solid transparent; border-radius: 10px; padding: .5rem .65rem; color: var(--text-2); font: inherit; font-size: .82rem; cursor: pointer; transition: background .18s ease, color .18s ease, border-color .18s ease; }
+    .code-file small { margin-inline-start: auto; color: var(--text-3); font-size: .68rem; }
+    .code-file:hover { background: rgba(255,255,255,.06); color: var(--text); }
+    .code-file.is-active { background: color-mix(in srgb, var(--accent) 14%, transparent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); color: var(--text); }
+    .code-main { display: flex; flex-direction: column; background: rgba(8,5,12,.72); border: 1px solid rgba(255,255,255,.09); border-radius: 18px; overflow: hidden; min-width: 0; }
+    .code-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 1.1rem; border-bottom: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.03); flex-wrap: wrap; }
+    .code-filemeta { display: flex; align-items: baseline; gap: .8rem; min-width: 0; }
+    .code-filemeta strong { font-family: "JetBrains Mono", monospace; font-size: .92rem; color: var(--text); }
+    .code-file-info { color: var(--text-3); font-size: .75rem; }
+    .code-actions { display: flex; gap: .5rem; }
+    .code-frame { flex: 1; overflow: auto; max-height: calc(100vh - 220px); position: relative; }
+    .code-pre { margin: 0; padding: 1.1rem 1.25rem; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .8rem; line-height: 1.65; color: #d8d4e2; min-width: max-content; }
+    .code-body { white-space: pre; display: block; }
+    .code-line { display: block; }
+    .tok-k { color: var(--accent); }
+    .tok-s { color: #7ee787; }
+    .tok-c { color: #6b6480; font-style: italic; }
+    .tok-n { color: #ffb86c; }
+    .tok-t { color: #79c0ff; }
+    .tok-a { color: #d2a8ff; }
+    @media (max-width: 900px) { .code-viewer { grid-template-columns: 1fr; } .code-sidebar { position: static; max-height: 260px; } .code-frame { max-height: 60vh; } }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js" defer onerror="this.onerror=null;this.src='https://unpkg.com/three@0.152.2/build/three.min.js'"></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/three-scene.js" defer></script>
+  <script src="components/navbar.js" defer></script>
+  <script src="js/tables.js" defer></script>
+  <script src="js/forms.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/code-viewer.js" defer></script>
+</body>
+</html>

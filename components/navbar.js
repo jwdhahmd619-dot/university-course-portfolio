@@ -16,7 +16,8 @@
     { id: "projects", label: "Projects", href: "projects.html", icon: "layers", sub: "Tilt gallery and project case studies" },
     { id: "schedule", label: "Schedule", href: "schedule.html", icon: "calendar", sub: "Deliverables and evaluation tables" },
     { id: "lab", label: "Lab", href: "lab.html", icon: "sliders", sub: "Theme presets, sandbox and registration" },
-    { id: "contact", label: "Contact", href: "contact.html", icon: "mail", sub: "Validated intake and saved requests" }
+    { id: "contact", label: "Contact", href: "contact.html", icon: "mail", sub: "Validated intake and saved requests" },
+    { id: "code", label: "Source Code", href: "code.html", icon: "code", sub: "Full source code viewer with syntax highlighting" }
   ];
 
   var SECTIONS = [
@@ -68,6 +69,9 @@
       ["crimson", "cyan", "gold"].map(function (theme) {
         return '<button type="button" class="theme-dot" data-theme-btn="' + theme + '" aria-label="' + theme + ' accent" aria-pressed="false" title="' + theme + ' accent"></button>';
       }).join("") + "</span>";
+    var langCode = typeof window.I18N !== "undefined" && window.I18N.getLanguage ? window.I18N.getLanguage() : 'en';
+    var langText = (langCode === 'ar') ? 'English' : 'العربية';
+    var langToggle = '<button type="button" class="icon-btn" id="lang-toggle" aria-label="Switch language">' + langText + '</button>';
     return (
       '<header class="site-header" id="site-header-el">' +
       '<div class="nav-shell container">' + brandMarkup(false) +
@@ -80,6 +84,7 @@
       themeDots +
       '<button type="button" class="icon-btn" data-sound-toggle aria-pressed="false" aria-label="Enable UI sounds">' + SP.ui.icon("volume-x") + "</button>" +
       '<button type="button" class="perf-btn" data-perf-toggle aria-label="Performance mode"><span data-perf-icon>' + SP.ui.icon("zap") + '</span><span class="perf-btn__label">High 3D</span></button>' +
+      langToggle +
       '<button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-controls="mobile-drawer" aria-expanded="false" aria-label="Open navigation menu">' + SP.ui.icon("menu") + "</button>" +
       "</div></div></header>"
     );
